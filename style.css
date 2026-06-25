@@ -1,0 +1,125 @@
+/* RESET DI BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+    color: #004a99;
+    background: white;
+    margin: 0;
+    font-size: 1.8rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- IL CONTENITORE DELLE 3 COLONNE --- */
+.container {
+    display: flex;
+    flex: 1;
+    gap: 15px;
+    padding: 15px;
+    overflow: hidden;
+}
+
+/* --- COLONNE LATERALI --- */
+#stato-linee {
+    flex: 0 0 320px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+#log-segnalazioni {
+    flex: 0 0 320px;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+#elenco-linee, #feed-avvisi {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* --- CARTE LINEE --- */
+.linea-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.linea-regolare {
+    border-left: 6px solid #009640 !important;
+}
+
+.linea-allarme {
+    border-left: 6px solid #d93025 !important;
+    background-color: #fff0f0 !important;
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { border-left-color: #d93025; }
+    50% { border-left-color: #ff8888; }
+    100% { border-left-color: #d93025; }
+}
+/* * --- FIX MAPPA NATIVA --- */
+#mappa {
+    flex: 1 !important;
+    min-height: 450px !important; /* Forza l'altezza minima per impedire a Leaflet di sballare le linee */
+    height: 100% !important;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+}
+/* --- STRUTTURA INTERNA CONCESSIONARIO MODALE --- */
+#modal-negozio {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+#gtt-concessionario {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Forza la lista dei bus a fare lo scroll interno lasciando fermi i titoli */
+#gtt-concessionario > div:last-child {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding-right: 5px;
+}
+
+/* Scrollbar sottile */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }

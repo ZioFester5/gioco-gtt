@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>GTT Centrale Operativa - Torino</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div style="background: #004a99; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.8rem;">⚙️</span>
+        <h1 style="margin: 0; font-size: 1.4rem; background: transparent; box-shadow: none; color: white; padding: 0;">GTT Centrale Operativa Torino</h1>
+    </div>
+
+    <div style="display: flex; gap: 15px; background: rgba(255,255,255,0.15); padding: 6px 15px; border-radius: 30px; font-weight: bold; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.25);">
+        <span id="display-giorno">📅 Lunedì</span>
+        <span id="display-orologio" style="color: #facc15;">🕒 08:30:00</span>
+        <span id="display-meteo">☀️ Soleggiato</span>
+        <span id="display-stagione" style="opacity: 0.8;">❄️ Inverno</span>
+        <button onclick="document.getElementById('modal-negozio').style.display='flex'" style="background: #e67e22; border: 1px solid white; padding: 8px 15px; color: white; font-weight: bold; border-radius: 4px; cursor: pointer; margin-left: 15px; font-family: sans-serif;">
+        🛒 Concessionario
+    </button>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="text-align: right;">
+            <div style="font-weight: bold; color: #4ade80; font-size: 1.1rem;" id="display-budget">💰 €50.000</div>
+            <div style="font-size: 0.8rem; color: #cbd5e1;" id="display-pax">👥 PAX: 0</div>
+        </div>
+        <button onclick="salvaPartita()" style="background: #22c55e; border: none; padding: 6px 12px; color: white; font-weight: bold; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+            💾 Salva
+        </button>
+    </div>
+</div>
+
+    <div class="container">
+        <div id="stato-linee">
+            <div style="display: flex; flex-direction: column; gap: 10px; border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; margin-bottom: 10px;">
+                <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; color: #004a99;">
+    📊 STATO LINEE E FLOTTA
+</h3>
+                <select id="filtro-categoria" onchange="caricaLinee()" style="width: 100%; padding: 6px; border-radius: 4px; border: 1px solid #cbd5e1; background: white; font-weight: bold; color: #475569;">
+                    <option value="Tutte">🚌 Mostra Tutte le Linee</option>
+                    <option value="Bus">🚍 Solo Autobus</option>
+                    <option value="Tram">🚋 Solo Linee Tramviarie</option>
+                    <option value="Metro">🚇 Metropolitana (M1)</option>
+                    <option value="Notturno">🌙 Linee Notturne (Night Buster)</option>
+                </select>
+            </div>
+            <div id="elenco-linee"></div>
+        </div>
+
+        <div style="flex: 2; display: flex; flex-direction: column; gap: 10px; position: relative;">
+        <div id="mappa" style="flex: 1; border-radius: 8px; min-height: 400px;"></div>
+        </div>
+
+        <div id="log-segnalazioni">
+            <h3 style="margin: 0; display: flex; align-items: center; gap: 8px; color: #004a99;">
+    ⚠️ AVVISI E GUASTI
+</h3>
+            <div id="feed-avvisi"></div>
+        </div>
+    </div>
+
+    <div id="modal-negozio" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; padding: 20px;">
+        <div style="background: white; width: 95vw; height: 90vh; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 4px 25px rgba(0,0,0,0.4);">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #cbd5e1; padding-bottom: 10px;">
+                <h2 style="color: #004a99; margin: 0; font-size: 1.4rem;">🛒 CONCESSIONARIO MEZZI GTT</h2>
+                <button onclick="document.getElementById('modal-negozio').style.display='none'" style="padding: 8px 18px; background: #d93025; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.9rem;">❌ CHIUDI</button>
+            </div>
+            <div id="contenuto-negozio" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;"></div>
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+</body>
+</html>
